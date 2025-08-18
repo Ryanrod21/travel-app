@@ -113,7 +113,7 @@ export default function LandingPage() {
           className="max-w-2xl text-lg md:text-xl text-gray-600 px-4"
         >
           Discover personalized travel recommendations powered by AI. Whether
-          you're seeking adventure, relaxation, or cultural exploration,
+          you&apos;re seeking adventure, relaxation, or cultural exploration,
           FutureTravels helps you find the perfect destination tailored to your
           dreams.
         </motion.p>
