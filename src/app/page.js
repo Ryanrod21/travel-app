@@ -9,9 +9,19 @@ import Food from '../../public/food.jpg';
 import { ArrowBigRight } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import React from 'react';
+import { motion } from 'framer-motion';
+import { useAuth } from './context/authcontext';
 
 export default function LandingPage() {
   const router = useRouter();
+
+  const { user } = useAuth();
+
+  useEffect(() => {
+    if (user) {
+      router.push('/home'); // ✅ safe, runs after render
+    }
+  }, [user, router]);
 
   const sections = [
     {
@@ -75,24 +85,62 @@ export default function LandingPage() {
 
   return (
     <div className="flex flex-col items-center space-y-32 py-20 bg-gradient-to-br from-blue-50 via-sky-50 to-indigo-50 overflow-x-hidden">
-      {/* Heading */}
-      <div
-        ref={refs.current[0]}
-        data-index="0"
-        className="transition-all duration-1000 ease-out transform text-center pt-14 flex flex-col gap-3"
-      >
-        <h1
-          className={`text-3xl md:text-8xl font-extrabold tracking-wider bg-gradient-to-r from-blue-600 via-sky-500 to-indigo-600 bg-clip-text text-transparent transition-all duration-1000 ease-out 
-          ${visible[0] ? 'opacity-100 blur-0' : 'opacity-0 blur-sm'}`}
+      {/* Hero Section */}
+      <div className="text-center pt-14 flex flex-col gap-6 items-center">
+        <motion.h1
+          initial={{ opacity: 0, y: -30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-4xl md:text-7xl font-extrabold tracking-wider 
+          bg-gradient-to-r from-blue-600 via-sky-500 to-indigo-600 bg-clip-text text-transparent"
         >
-          Welcome to
-        </h1>
-        <h1
-          className={`text-3xl md:text-8xl font-extrabold tracking-wider bg-gradient-to-r from-blue-600 via-sky-500 to-indigo-600 bg-clip-text text-transparent transition-all duration-1000 ease-out 
-          ${visible[0] ? 'opacity-100 blur-0' : 'opacity-0 blur-sm'}`}
+          FutureTravel
+        </motion.h1>
+
+        <motion.h2
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="text-2xl md:text-4xl font-semibold text-gray-800"
         >
-          FutureTravels
-        </h1>
+          AI-driven to find your perfect destination
+        </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="max-w-2xl text-lg md:text-xl text-gray-600 px-4"
+        >
+          Discover personalized travel recommendations powered by AI. Whether
+          you're seeking adventure, relaxation, or cultural exploration,
+          FutureTravels helps you find the perfect destination tailored to your
+          dreams.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="flex flex-col md:flex-row gap-4 mt-6"
+        >
+          <button
+            onClick={() => router.push('/home')}
+            className="px-6 py-3 cursor-pointer bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 
+            text-white rounded-xl shadow-lg transition-all flex items-center justify-center text-lg font-semibold"
+          >
+            Try it Free
+            <ArrowBigRight className="h-6 w-6 ml-2" />
+          </button>
+
+          <button
+            onClick={() => router.push('/register')}
+            className="px-6 py-3 cursor-pointer border-2 border-indigo-500 text-indigo-600 hover:bg-indigo-50 
+            rounded-xl shadow-md transition-all text-lg font-semibold"
+          >
+            Register Now
+          </button>
+        </motion.div>
       </div>
 
       {/* Sections */}
@@ -144,10 +192,11 @@ export default function LandingPage() {
         );
       })}
 
-      {/* Button */}
+      {/* Final CTA Button */}
       <button
-        className="cursor-pointer w-full max-w-[280px] md:max-w-[380px] px-4 py-2 bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white rounded-md transition-all flex items-center justify-center"
         onClick={() => router.push('/home')}
+        className="px-6 py-3 cursor-pointer bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 
+            text-white rounded-xl shadow-lg transition-all flex items-center justify-center text-lg font-semibold"
       >
         Start Your Journey Now
         <ArrowBigRight className="h-7 w-8 ml-2" />

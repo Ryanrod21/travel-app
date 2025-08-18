@@ -137,11 +137,15 @@ export default function ExplorePage() {
                       Visit Journey
                     </button>
                     <button
-                      onClick={() =>
+                      onClick={() => {
+                        localStorage.setItem(
+                          'selectedDestination',
+                          JSON.stringify(destination)
+                        );
                         router.push(
                           `/checkout/${encodeURIComponent(destination.name)}`
-                        )
-                      }
+                        );
+                      }}
                       className="cursor-pointer px-4 py-2 bg-gradient-to-r from-blue-500 to-indigo-500 hover:from-blue-600 hover:to-indigo-600 text-white rounded-md transition-all flex items-center justify-center"
                     >
                       <Plane className="h-4 w-4 mr-2" />

@@ -50,7 +50,7 @@ export default function Register() {
         destinations: [], // initialize empty array for storing destinations
       });
 
-      router.push('/');
+      router.push('/home');
 
       alert('Registration successful! You can now log in.');
       // optionally redirect user or clear form here

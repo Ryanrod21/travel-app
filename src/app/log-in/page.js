@@ -27,7 +27,7 @@ export default function LogIn() {
 
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      router.push('/');
+      router.push('/home');
     } catch (err) {
       setError(err.message);
     } finally {
@@ -97,7 +97,7 @@ export default function LogIn() {
             </div>
 
             <p className="text-sm text-center text-gray-600 mt-4">
-              Don’t have an account?
+              Don't have an account?
               <a
                 href="/register"
                 className="text-blue-600 hover:underline font-medium ml-1"
