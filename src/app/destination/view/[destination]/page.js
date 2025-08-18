@@ -5,6 +5,7 @@ import { Bookmark, Plane, BookmarkMinus, BookmarkCheck } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/app/context/authcontext';
 import { useParams } from 'next/navigation';
+import Image from 'next/image';
 
 export default function DestinationViewPage() {
   const { destination: destinationParam } = useParams(); // 👈 get it from URL
@@ -159,7 +160,7 @@ export default function DestinationViewPage() {
 
       <div className="flex items-center mx-auto justify-center flex-col max-w-7xl py-16">
         {mainImage && (
-          <img
+          <Image
             className="object-cover rounded-lg max-w-[320px] md:max-w-[1200px] h-[200px] md:h-[700px] w-full mb-6 transition duration-300 shadow-lg"
             src={mainImage}
             alt="Selected destination"
@@ -168,7 +169,7 @@ export default function DestinationViewPage() {
 
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4 mb-10">
           {destinationImages.map((url, i) => (
-            <img
+            <Image
               key={i}
               src={url}
               alt={`Destination Image ${i}`}
@@ -185,7 +186,7 @@ export default function DestinationViewPage() {
         </h3>
 
         {mainFoodImage && (
-          <img
+          <Image
             className="object-cover rounded-lg max-w-[320px] md:max-w-[1200px] h-[200px] md:h-[700px] w-full mb-6 transition duration-300 shadow-lg"
             src={mainFoodImage}
             alt="Selected Food"
@@ -194,7 +195,7 @@ export default function DestinationViewPage() {
 
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4 mb-10">
           {images.map((url, i) => (
-            <img
+            <Image
               key={i}
               src={url}
               alt={`Food ${i}`}
@@ -214,7 +215,7 @@ export default function DestinationViewPage() {
         </h3>
 
         {mainHotelImage && (
-          <img
+          <Image
             className="object-cover rounded-lg max-w-[320px] md:max-w-[1200px] h-[200px] md:h-[700px] w-full mb-6 transition duration-300 shadow-lg"
             src={mainHotelImage}
             alt="Selected Hotel"
@@ -223,7 +224,7 @@ export default function DestinationViewPage() {
 
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4 mb-10">
           {hotelImage.map((url, i) => (
-            <img
+            <Image
               key={i}
               src={url}
               alt={`Hotel ${i}`}

@@ -6,8 +6,9 @@ import { db } from '@/app/firebase/firebaseConfig';
 import { doc, updateDoc, arrayUnion } from 'firebase/firestore';
 import { useParams } from 'next/navigation';
 import { Plane } from 'lucide-react';
-import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
+import DatePicker from 'react-datepicker';
+import Image from 'next/image';
 
 function formatDate(date) {
   return new Date(date).toLocaleDateString('en-US', {
@@ -23,33 +24,30 @@ function generateId() {
 
 export default function Checkout() {
   const { user, loading } = useAuth();
-  const { checkoutDestination } = useParams();
-  const decodedName = decodeURIComponent(checkoutDestination);
 
+  const { checkoutDestination } = useParams();
   const [selectedDestination, setSelectedDestination] = useState(null);
   const [images, setImages] = useState([]);
-  const [flightDate, setFlightDate] = useState(null);
-  const [returnDate, setReturnDate] = useState(null);
-  const [flights, setFlights] = useState([]);
-  const [selectedFlight, setSelectedFlight] = useState(null);
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
+  const [flightDate, setFlightDate] = useState(null);
+  const [returnDate, setReturnDate] = useState(null);
   const [errorMessage, setErrorMessage] = useState('');
 
-  // Load destination from localStorage
+  const decodedName = decodeURIComponent(checkoutDestination);
+
   useEffect(() => {
     const saved = localStorage.getItem('selectedDestination');
     if (saved) {
       const parsed = JSON.parse(saved);
       if (parsed.name === decodedName) {
         setSelectedDestination(parsed);
-        fetchUnsplashImages(parsed.name);
+        fetchUnsplashImages(decodedName);
       }
     }
   }, [decodedName]);
 
-  // Fetch destination images
   async function fetchUnsplashImages(query) {
     try {
       const res = await fetch(
@@ -65,47 +63,16 @@ export default function Checkout() {
     }
   }
 
-  // Fetch flights whenever destination and flightDate are set
-  useEffect(() => {
-    if (!selectedDestination || !flightDate) return;
-
-    const fetchFlights = async () => {
-      try {
-        const origin = 'NYC'; // You can make this dynamic later
-        const destinationCode = selectedDestination.code; // make sure destination has IATA code
-        const departureDate = flightDate.toISOString().split('T')[0];
-
-        const res = await fetch(
-          `/amadeus/flights?origin=${origin}&destination=${destinationCode}&departureDate=${departureDate}`
-        );
-        const data = await res.json();
-
-        if (data.error) throw new Error(data.error);
-        setFlights(data);
-        setSelectedFlight(null); // reset previous selection
-      } catch (error) {
-        console.error('Error fetching flights:', error);
-        setFlights([]);
-      }
-    };
-
-    fetchFlights();
-  }, [selectedDestination, flightDate]);
-
   async function handleCheckout() {
     if (!user || !selectedDestination) return;
 
+    // ✅ Validate first
     if (!flightDate || !returnDate) {
       setErrorMessage('Please select both flight and return dates.');
       return;
     }
 
-    if (!selectedFlight) {
-      setErrorMessage('Please select a flight.');
-      return;
-    }
-
-    setErrorMessage('');
+    setErrorMessage(''); // Clear any previous errors
     setSaving(true);
     setConfirmed(true);
 
@@ -115,11 +82,10 @@ export default function Checkout() {
       await updateDoc(userDocRef, {
         recentDestinations: arrayUnion({
           ...selectedDestination,
-          id: generateId(),
+          id: generateId(), // <-- Unique ID added here
           timestamp: new Date().toISOString(),
           flightDate: flightDate.toISOString(),
           returnDate: returnDate.toISOString(),
-          flight: selectedFlight,
         }),
       });
 
@@ -149,11 +115,15 @@ export default function Checkout() {
           <h2 className="text-3xl md:text-4xl mb-4">
             {selectedDestination.name}, {selectedDestination.country}
           </h2>
+          <p className="text-lg text-gray-600 mb-8">
+            Confirm your destination and we’ll save it for your future
+            adventures!
+          </p>
 
           {images.length > 0 && (
-            <div className="flex flex-col md:grid md:grid-cols-2 gap-4 mb-8">
+            <div className="flex flex-col md:flex-none md:grid md:grid-cols-2 gap-4 mb-8">
               {images.map((img, idx) => (
-                <img
+                <Image
                   key={idx}
                   src={img}
                   alt={selectedDestination.name}
@@ -163,61 +133,36 @@ export default function Checkout() {
             </div>
           )}
 
-          {/* Flight & Return Date Pickers */}
-          <div className="flex flex-col items-center gap-4 mb-8">
-            <div className="flex flex-col md:flex-row items-center gap-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Flight Date
-                </label>
-                <DatePicker
-                  selected={flightDate}
-                  onChange={(date) => setFlightDate(date)}
-                  dateFormat="yyyy-MM-dd"
-                  className="border border-gray-300 rounded px-3 py-2"
-                  placeholderText="Select flight date"
-                  minDate={new Date()}
-                />
+          {!confirmed && (
+            <div className="flex flex-col items-center gap-4 mb-8">
+              <div className="flex flex-col md:flex-row items-center gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Flight Date
+                  </label>
+                  <DatePicker
+                    selected={flightDate}
+                    onChange={(date) => setFlightDate(date)}
+                    dateFormat="yyyy-MM-dd"
+                    className="border border-gray-300 rounded px-3 py-2"
+                    placeholderText="Select flight date"
+                    minDate={new Date()} // ⛔ Prevent past dates
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Return Date
+                  </label>
+                  <DatePicker
+                    selected={returnDate}
+                    onChange={(date) => setReturnDate(date)}
+                    dateFormat="yyyy-MM-dd"
+                    className="border border-gray-300 rounded px-3 py-2"
+                    placeholderText="Select return date"
+                    minDate={flightDate || new Date()} // ⛔ Can't return before flight
+                  />
+                </div>
               </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Return Date
-                </label>
-                <DatePicker
-                  selected={returnDate}
-                  onChange={(date) => setReturnDate(date)}
-                  dateFormat="yyyy-MM-dd"
-                  className="border border-gray-300 rounded px-3 py-2"
-                  placeholderText="Select return date"
-                  minDate={flightDate || new Date()}
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Flights List */}
-          {flights.length > 0 && (
-            <div className="mb-6">
-              <h3 className="text-xl font-semibold text-blue-600 mb-2">
-                Available Flights
-              </h3>
-              <ul className="flex flex-col gap-2">
-                {flights.map((flight, idx) => (
-                  <li
-                    key={idx}
-                    onClick={() => setSelectedFlight(flight)}
-                    className={`p-3 border rounded cursor-pointer transition ${
-                      selectedFlight === flight
-                        ? 'border-blue-600 bg-blue-50'
-                        : 'hover:bg-gray-100'
-                    }`}
-                  >
-                    Airline: {flight.validatingAirlineCodes.join(', ')} | Price:
-                    ${flight.price.total} | Departure:{' '}
-                    {flight.itineraries[0].segments[0].departure.at}
-                  </li>
-                ))}
-              </ul>
             </div>
           )}
 
@@ -239,15 +184,20 @@ export default function Checkout() {
             {success && (
               <p className="mt-4 text-green-600 font-medium text-2xl">
                 Trip to{' '}
-                <span className="font-bold">{selectedDestination.name}</span>,{' '}
-                <span className="font-bold">{selectedDestination.country}</span>{' '}
+                <span className="font-bold">{selectedDestination.name}, </span>
+                <span className="font-bold">
+                  {selectedDestination.country}
+                </span>{' '}
                 confirmed!{' '}
                 <span className="font-bold">{formatDate(flightDate)}</span> to{' '}
-                <span className="font-bold">{formatDate(returnDate)}</span>
+                <span className="font-bold">{formatDate(returnDate)}</span>!
               </p>
             )}
 
+            {/* ✅ Error Message */}
+            {/* {errorMessage && ( */}
             <p className="text-red-600 text-sm font-medium">{errorMessage}</p>
+            {/* )} */}
           </div>
         </div>
       </section>
