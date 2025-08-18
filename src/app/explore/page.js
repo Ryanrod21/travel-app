@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Map, Plane } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 export default function ExplorePage() {
   const [topDestinations, setTopDestinations] = useState([]);
@@ -92,7 +93,7 @@ export default function ExplorePage() {
                 className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition"
               >
                 {destination.image ? (
-                  <img
+                  <Image
                     src={destination.image}
                     alt={destination.name}
                     className="w-full h-48 object-cover"
