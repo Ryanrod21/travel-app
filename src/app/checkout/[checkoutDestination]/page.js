@@ -123,12 +123,17 @@ export default function Checkout() {
           {images.length > 0 && (
             <div className="flex flex-col md:flex-none md:grid md:grid-cols-2 gap-4 mb-8">
               {images.map((img, idx) => (
-                <Image
+                <div
                   key={idx}
-                  src={img}
-                  alt={selectedDestination.name}
-                  className="rounded-lg shadow-md w-full h-48 object-cover"
-                />
+                  className="relative w-full h-48 rounded-lg shadow-md overflow-hidden"
+                >
+                  <Image
+                    src={img}
+                    alt={selectedDestination.name}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
               ))}
             </div>
           )}

@@ -93,11 +93,14 @@ export default function ExplorePage() {
                 className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition"
               >
                 {destination.image ? (
-                  <Image
-                    src={destination.image}
-                    alt={destination.name}
-                    className="w-full h-48 object-cover"
-                  />
+                  <div className="relative w-full h-48 overflow-hidden rounded-lg">
+                    <Image
+                      src={destination.image}
+                      alt={destination.name}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
                 ) : (
                   <div className="w-full h-48 bg-gray-200 flex items-center justify-center text-gray-400">
                     No Image

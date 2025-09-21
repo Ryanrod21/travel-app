@@ -77,12 +77,16 @@ export default function BookmarksPage() {
                 className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition"
               >
                 {destination.image && (
-                  <Image
-                    src={destination.image}
-                    alt={destination.name}
-                    className="w-full h-48 object-cover"
-                  />
+                  <div className="relative w-full h-48 rounded-lg overflow-hidden">
+                    <Image
+                      src={destination.image}
+                      alt={destination.name}
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
                 )}
+
                 <div className="p-4">
                   <h2 className="text-xl font-semibold text-blue-600">
                     {destination.name}, {destination.country}

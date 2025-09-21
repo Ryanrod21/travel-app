@@ -160,24 +160,33 @@ export default function DestinationViewPage() {
 
       <div className="flex items-center mx-auto justify-center flex-col max-w-7xl py-16">
         {mainImage && (
-          <Image
-            className="object-cover rounded-lg max-w-[320px] md:max-w-[1200px] h-[200px] md:h-[700px] w-full mb-6 transition duration-300 shadow-lg"
-            src={mainImage}
-            alt="Selected destination"
-          />
+          <div className="relative w-full max-w-[320px] md:max-w-[1200px] h-[200px] md:h-[700px] mb-6 shadow-lg rounded-lg overflow-hidden">
+            <Image
+              src={mainImage}
+              alt="Selected destination"
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
         )}
 
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4 mb-10">
           {destinationImages.map((url, i) => (
-            <Image
+            <div
               key={i}
-              src={url}
-              alt={`Destination Image ${i}`}
-              onClick={() => setMainImage(url)}
-              className={`rounded-lg object-cover max-w-[90px] md:max-w-[200px] w-full h-16 md:h-28 cursor-pointer  shadow-md hover:scale-105 transition-transform duration-200  ${
+              className={`relative w-[90px] md:w-[200px] h-16 md:h-28 cursor-pointer shadow-md hover:scale-105 transition-transform duration-200 ${
                 mainImage === url ? 'ring-4 ring-blue-500' : ''
               }`}
-            />
+              onClick={() => setMainImage(url)}
+            >
+              <Image
+                src={url}
+                alt={`Destination Image ${i}`}
+                fill
+                className="rounded-lg object-cover"
+              />
+            </div>
           ))}
         </div>
 
@@ -186,26 +195,36 @@ export default function DestinationViewPage() {
         </h3>
 
         {mainFoodImage && (
-          <Image
-            className="object-cover rounded-lg max-w-[320px] md:max-w-[1200px] h-[200px] md:h-[700px] w-full mb-6 transition duration-300 shadow-lg"
-            src={mainFoodImage}
-            alt="Selected Food"
-          />
+          <div className="relative w-full max-w-[320px] md:max-w-[1200px] h-[200px] md:h-[700px] mb-6 shadow-lg rounded-lg overflow-hidden">
+            <Image
+              src={mainFoodImage}
+              alt="Selected Food"
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
         )}
 
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4 mb-10">
           {images.map((url, i) => (
-            <Image
+            <div
               key={i}
-              src={url}
-              alt={`Food ${i}`}
-              onClick={() => setMainFoodImage(url)}
-              className={`rounded-lg object-cover max-w-[90px] md:max-w-[200px] w-full h-16 md:h-28 cursor-pointer  shadow-md hover:scale-105 transition-transform duration-200 ${
+              className={`relative w-[90px] md:w-[200px] h-16 md:h-28 cursor-pointer shadow-md hover:scale-105 transition-transform duration-200 ${
                 mainFoodImage === url ? 'ring-4 ring-blue-500' : ''
               }`}
-            />
+              onClick={() => setMainFoodImage(url)}
+            >
+              <Image
+                src={url}
+                alt={`Food ${i}`}
+                fill
+                className="rounded-lg object-cover"
+              />
+            </div>
           ))}
         </div>
+
         <p className="text-gray-700 text-2xl mb-4 text-center">
           {destination.food}
         </p>
@@ -215,26 +234,36 @@ export default function DestinationViewPage() {
         </h3>
 
         {mainHotelImage && (
-          <Image
-            className="object-cover rounded-lg max-w-[320px] md:max-w-[1200px] h-[200px] md:h-[700px] w-full mb-6 transition duration-300 shadow-lg"
-            src={mainHotelImage}
-            alt="Selected Hotel"
-          />
+          <div className="relative w-full max-w-[320px] md:max-w-[1200px] h-[200px] md:h-[700px] mb-6 shadow-lg rounded-lg overflow-hidden">
+            <Image
+              src={mainHotelImage}
+              alt="Selected Hotel"
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
         )}
 
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4 mb-10">
           {hotelImage.map((url, i) => (
-            <Image
+            <div
               key={i}
-              src={url}
-              alt={`Hotel ${i}`}
-              onClick={() => setMainHotelImage(url)}
-              className={`rounded-lg object-cover max-w-[90px] md:max-w-[200px] w-full h-16 md:h-28 cursor-pointer  shadow-md hover:scale-105 transition-transform duration-200  ${
+              className={`relative w-[90px] md:w-[200px] h-16 md:h-28 cursor-pointer shadow-md hover:scale-105 transition-transform duration-200 ${
                 mainHotelImage === url ? 'ring-4 ring-blue-500' : ''
               }`}
-            />
+              onClick={() => setMainHotelImage(url)}
+            >
+              <Image
+                src={url}
+                alt={`Hotel ${i}`}
+                fill
+                className="rounded-lg object-cover"
+              />
+            </div>
           ))}
         </div>
+
         <p className="text-gray-700 text-2xl mb-6 text-center">
           {destination.hotel}
         </p>
